@@ -79,3 +79,18 @@ fluors_order <- peak_detectors |> arrange(Detector) |>
 
 fluors_order
 ```
+
+## Rearranging beads and cells matrices and reference data (from Luciernaga)
+```{r}
+beads_data$Fluorophore <- factor (beads_data$Fluorophore, levels = fluors_order)
+beads_data <- beads_data |> arrange(Fluorophore)
+head(beads_data,3)
+
+cells_data$Fluorophore <- factor(cells_data$Fluorophore, levels = fluors_order)
+cells_data <- cells_data |> arrange(Fluorophore)
+head(cells_data,3)
+
+reference_data$Fluorophore <- factor(reference_data$Fluorophore, levels = fluors_order)
+reference_data <- reference_data |> arrange(Fluorophore)
+head(reference_data,3)
+```
